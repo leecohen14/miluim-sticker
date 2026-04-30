@@ -1,52 +1,60 @@
 # מדבקת מילואים — עסק של מילואימניק
 
-Add an "עסק של מילואימניק" circular sticker badge to this website's hero or profile area.
+הוסף מדבקה עגולה "עסק של מילואימניק" לאזור ה-Hero או הפרופיל באתר.
 
-## Steps
+## כללים לאינטראקציה
 
-### 1. Explore the codebase
-- Identify the framework: Next.js, React (Vite/CRA), Vue, Astro, SvelteKit, plain HTML, or other
-- Find the main hero section or most prominent visual area near the top of the page
-- Look for: profile photos, hero images, main illustrations, or a prominent header area
+**כל הטקסט שאתה מציג למשתמש בסקיל הזה — בעברית.** השאלות, ההודעות, הדיווח בסוף — הכול בעברית, גם אם שאר השיחה התנהלה באנגלית. הקוד והתגובות הפנימיות שלך (לתוך כלים) יכולים להישאר באנגלית.
 
-### 2. Determine placement
+## שלבים
 
-Priority order for placement anchor:
-1. **Profile photo** — upper-left or upper-right corner of the photo container, offset slightly outside the circle edge
-2. **Hero image or illustration** — corner of the image container
-3. **No prominent image** — upper-left corner of the hero section itself
+### 1. סריקת הקוד (בשקט, בלי לדבר עם המשתמש)
+- זיהוי הפריימוורק: Next.js, React (Vite/CRA), Vue, Astro, SvelteKit, HTML רגיל, או אחר
+- מציאת אזור ה-Hero או האזור הוויזואלי הבולט בראש העמוד
+- חיפוש: תמונת פרופיל, תמונת Hero, איור ראשי, או אזור כותרת בולט
 
-Placement rules:
-- Size: **68–80px** (larger on big hero photos, smaller on compact layouts)
-- Rotation: between **-12° and -6°** (counterclockwise)
-- Position: slightly overlapping the edge of its anchor (e.g. `-left-4 -top-2` in Tailwind or `left: -16px; top: -8px` inline)
-- For **RTL sites** (check `dir="rtl"` or `lang="he"` or `lang="ar"`): prefer **left side** placement
-- Must NOT overlap: nav links, CTA buttons, headline text, or any interactive element
-- The parent container must have `position: relative` — add it if missing
+### 2. החלטה על מיקום
 
-### 3. Ask the user about the asset
+סדר עדיפויות לעוגן:
+1. **תמונת פרופיל** — פינה עליונה (שמאל/ימין), מעט חורגת מקצה התמונה
+2. **תמונת Hero או איור** — פינה של מסגרת התמונה
+3. **אין תמונה בולטת** — פינה עליונה של אזור ה-Hero עצמו
 
-Before making any edits, ask:
+חוקים:
+- גודל: **68–80px** (גדול יותר על תמונות Hero גדולות, קטן יותר על לייאאוטים צפופים)
+- סיבוב: בין **-12° ל--6°** (נגד כיוון השעון)
+- מיקום: חורג מעט מקצה העוגן (למשל `-left-4 -top-2` ב-Tailwind או `left: -16px; top: -8px` inline)
+- **אתרי RTL** (בדוק `dir="rtl"` או `lang="he"` או `lang="ar"`): העדף מיקום משמאל
+- אסור שיחפוף: קישורי ניווט, כפתורי CTA, טקסט כותרת, או כל אלמנט אינטראקטיבי
+- ה-container ההורה חייב להיות `position: relative` — הוסף אם חסר
 
-> **How would you like to include the sticker image?**
+### 3. שאלה למשתמש על מקור התמונה
+
+שאל בעברית, בדיוק בנוסח הבא (קצר, בלי הסברים טכניים):
+
+> **איך אתה רוצה שאשים את התמונה?**
 >
-> **Option A — CDN URL** (recommended): served from GitHub, no files added to your project.
-> `https://raw.githubusercontent.com/leecohen14/miluim-sticker/main/assets/miluim-sticker.png`
+> 1. קישור מוכן (הכי פשוט)
+> 2. קובץ מקומי בפרויקט שלך
+> 3. תחליט בשבילי
 >
-> **Option B — Local file**: I'll copy `miluim-sticker.png` into your project's assets folder (e.g. `public/assets/` or `public/images/`). No external dependency.
+> תענה 1, 2, או 3.
 
-If the user chooses Option B, copy the file `assets/miluim-sticker.png` from this skill's repo into the appropriate assets directory of their project, then reference the local path.
+מיפוי תשובות:
+- **1** או "קישור" → השתמש ב-CDN: `https://raw.githubusercontent.com/leecohen14/miluim-sticker/main/assets/miluim-sticker.png`
+- **2** או "מקומי" → העתק את `assets/miluim-sticker.png` מהריפו של הסקיל לתיקיית ה-assets המתאימה בפרויקט (`public/assets/`, `public/images/`, `static/`, וכו') והפנה לנתיב המקומי
+- **3** או "תחליט" / "מה שאתה חושב" / כל תשובה לא ברורה → בחר 1 (CDN), והודע למשתמש בעברית: "בחרתי בקישור המוכן — הכי פשוט ולא מוסיף קבצים לפרויקט."
 
-### 4. Implement
+### 4. ביצוע השינוי
 
-**React / Next.js with `next/image`:**
+**React / Next.js עם `next/image`:**
 ```tsx
 <div className="absolute -left-4 -top-2 w-[72px] h-[72px] rounded-full overflow-hidden shadow-lg rotate-[-8deg]">
   <Image src="ASSET" alt="עסק של מילואימניק" fill className="object-cover" />
 </div>
 ```
 
-**React / Next.js with plain `<img>`:**
+**React / Next.js עם `<img>` רגיל:**
 ```tsx
 <img
   src="ASSET"
@@ -55,7 +63,7 @@ If the user chooses Option B, copy the file `assets/miluim-sticker.png` from thi
 />
 ```
 
-**Vue / Astro / plain HTML (inline styles):**
+**Vue / Astro / HTML רגיל (inline styles):**
 ```html
 <img
   src="ASSET"
@@ -64,10 +72,50 @@ If the user chooses Option B, copy the file `assets/miluim-sticker.png` from thi
 />
 ```
 
-Replace `ASSET` with the CDN URL or local path chosen in step 3.
+החלף `ASSET` בקישור או בנתיב המקומי לפי הבחירה בשלב 3.
 
-### 5. Report
-After editing, state:
-- Which file was edited and where the sticker was anchored
-- Asset source (CDN or local path)
-- Any structural changes made (e.g. added `position:relative` to parent)
+### 5. צילום מסך לתצוגה מקדימה
+
+נסה להציג למשתמש תוצאה ויזואלית. כל שלב הוא best-effort — אם נכשל, עבור לבא בתור, ואם הכול נכשל דווח על כך בעברית בלי לעצור את הסקיל.
+
+**א. זיהוי שרת פיתוח:**
+- בדוק `package.json` עבור scripts: `dev`, `start`, `serve` (לפי סדר העדיפויות הזה)
+- זהה את ה-URL הצפוי: Next.js → `http://localhost:3000`, Vite → `http://localhost:5173`, Astro → `http://localhost:4321`, SvelteKit → `http://localhost:5173`, CRA → `http://localhost:3000`. אם לא בטוח — נסה 3000.
+- עבור HTML סטטי בלי `package.json`: דלג ישירות לסעיף ד'.
+
+**ב. הפעלת השרת ברקע:**
+- הרץ את ה-script המתאים עם `run_in_background: true`
+- חכה עד 15 שניות שהשרת יעלה (poll עם `curl -s -o /dev/null -w "%{http_code}" <URL>` עד שמקבלים 200)
+
+**ג. צילום מסך עם Chromium headless:**
+
+אתר binary מותקן ובצע צילום. **אל תתקין שום דבר חדש** (אסור `npx playwright install`, `npm install puppeteer`, וכו'). אם אין Chromium/Chrome מותקן — דלג לסעיף ד' עם הודעת fallback.
+
+```bash
+CHROME_BIN="$(command -v chromium || command -v chromium-browser || command -v google-chrome || command -v google-chrome-stable || true)"
+if [ -z "$CHROME_BIN" ] && [ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]; then
+  CHROME_BIN="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+fi
+if [ -z "$CHROME_BIN" ] && [ -x "/Applications/Chromium.app/Contents/MacOS/Chromium" ]; then
+  CHROME_BIN="/Applications/Chromium.app/Contents/MacOS/Chromium"
+fi
+
+if [ -n "$CHROME_BIN" ]; then
+  "$CHROME_BIN" --headless --disable-gpu --hide-scrollbars \
+    --window-size=1280,800 --virtual-time-budget=3000 \
+    --screenshot=/tmp/miluim-preview.png "<URL>"
+fi
+```
+
+**ד. הצגה למשתמש:**
+- אם הצילום הצליח: השתמש בכלי Read עם הנתיב `/tmp/miluim-preview.png` כדי שהתמונה תוצג בשיחה. הוסף בעברית: "ככה זה נראה עכשיו באתר שלך 👇"
+- אם נכשל הכול: הודע בעברית "לא הצלחתי לצלם תצוגה אוטומטית — תפתח את `<URL>` בדפדפן ובדוק שהמדבקה במקום הנכון."
+- בכל מקרה: סגור את שרת הפיתוח שהפעלת ברקע (kill ל-PID).
+
+### 6. דיווח סופי (בעברית)
+
+ספר למשתמש:
+- איזה קובץ ערכת ולאן עיגנת את המדבקה
+- מקור התמונה (קישור או נתיב מקומי)
+- שינויים מבניים שהיו (למשל הוספת `position:relative` להורה)
+- אם השרת הופעל וצומצם, או אם המשתמש צריך לבדוק ידנית

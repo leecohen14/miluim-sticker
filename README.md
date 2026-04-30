@@ -27,7 +27,7 @@ Open any web project in Claude Code and run:
 /miluim-sticker
 ```
 
-Claude Code will detect your framework, find the best placement, ask whether you want the CDN-hosted sticker or a local copy, and make the edit.
+The skill talks to you in Hebrew. It detects your framework, picks the best placement, asks one short question (hosted link / local file / "you decide"), makes the edit, and — if Chrome or Chromium is installed locally — takes a screenshot of your site so you can see the result inline.
 
 ## Supported Frameworks
 
